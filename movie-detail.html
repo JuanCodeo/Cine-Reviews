@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineReviews - Detalle de película." />
+  <title>Película | CineReviews</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='4' y='20' width='92' height='60' rx='8' fill='%23e50914'/><circle cx='4' cy='50' r='12' fill='%230f0f0f'/><circle cx='96' cy='50' r='12' fill='%230f0f0f'/><line x1='30' y1='22' x2='30' y2='78' stroke='%23ff6b6b' stroke-width='2.5' stroke-dasharray='5,4'/><text x='63' y='62' font-size='32' text-anchor='middle' fill='white' font-family='Arial'>★</text></svg>" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════ NAVBAR -->
+  <nav class="navbar navbar-expand-md navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-logo"><i class="bi bi-camera-reels-fill"></i> CineReviews</span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Menú"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              <i class="bi bi-arrow-left-circle"></i> Volver al catálogo
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ BACKDROP -->
+  <div id="movie-backdrop" class="movie-backdrop"></div>
+
+  <!-- ═══════════════════════════════════════════ CONTENIDO PRINCIPAL -->
+  <main class="pb-5">
+    <div class="container">
+      <div class="detail-wrapper">
+        <div id="detail-content" class="row">
+          <!-- Spinner inicial -->
+          <div class="col-12 text-center py-5">
+            <div class="spinner-border text-danger" role="status">
+              <span class="visually-hidden">Cargando…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════ SECCIÓN DE RESEÑAS -->
+      <section class="comment-section mt-4" id="reviews-section">
+        <h3 class="section-title mb-3">
+          <i class="bi bi-chat-quote-fill text-danger"></i> Reseñas de usuarios
+          <small id="comments-count" class="text-muted fs-6 ms-2"></small>
+        </h3>
+        <p id="avg-rating-display" class="text-muted mb-3"></p>
+
+        <!-- Formulario de nuevo comentario -->
+        <div class="card bg-transparent border-secondary mb-4">
+          <div class="card-body">
+            <h5 class="card-title mb-3">
+              <i class="bi bi-pencil-square text-danger"></i> Escribe tu reseña
+            </h5>
+            <form id="comment-form" novalidate>
+              <div class="row g-3">
+                <!-- Nombre -->
+                <div class="col-12 col-sm-6 col-md-4">
+                  <label for="comment-author" class="form-label">Tu nombre</label>
+                  <input
+                    id="comment-author"
+                    type="text"
+                    class="form-control"
+                    placeholder="Ej: María García"
+                    maxlength="60"
+                  />
+                </div>
+
+                <!-- Rating -->
+                <div class="col-12 col-sm-6 col-md-4">
+                  <label for="comment-rating" class="form-label">Calificación</label>
+                  <select id="comment-rating" class="form-select" required>
+                    <option value="5">★★★★★ — Excelente</option>
+                    <option value="4">★★★★☆ — Muy buena</option>
+                    <option value="3" selected>★★★☆☆ — Buena</option>
+                    <option value="2">★★☆☆☆ — Regular</option>
+                    <option value="1">★☆☆☆☆ — Mala</option>
+                  </select>
+                </div>
+
+                <!-- Botón en desktop -->
+                <div class="col-12 col-md-4 d-none d-md-flex align-items-end">
+                  <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-send-fill"></i> Publicar reseña
+                  </button>
+                </div>
+
+                <!-- Comentario -->
+                <div class="col-12">
+                  <label for="comment-text" class="form-label">Tu reseña <span class="text-danger">*</span></label>
+                  <textarea
+                    id="comment-text"
+                    class="form-control"
+                    rows="4"
+                    placeholder="¿Qué te pareció la película? Comparte tu opinión…"
+                    maxlength="1000"
+                    required
+                  ></textarea>
+                </div>
+
+                <!-- Botón en móvil -->
+                <div class="col-12 d-md-none">
+                  <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-send-fill"></i> Publicar reseña
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Lista de comentarios existentes -->
+        <div id="comments-list">
+          <div class="text-center py-3">
+            <div class="spinner-border spinner-border-sm text-secondary" role="status">
+              <span class="visually-hidden">Cargando reseñas…</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════ FOOTER -->
+  <footer class="py-4 text-center">
+    <div class="container">
+      <p class="mb-1">
+        <i class="bi bi-camera-reels-fill text-danger"></i>
+        <strong>CineReviews</strong> &mdash; Proyecto académico Front-End
+      </p>
+      <small class="text-muted">Bootstrap 5 · Vanilla JS · Responsive Design</small>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════ MODAL GALERÍA -->
+  <div
+    class="modal fade"
+    id="photoModal"
+    tabindex="-1"
+    aria-labelledby="photoModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content bg-dark border-0">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="photoModalLabel">Galería</h5>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="Cerrar"
+          ></button>
+        </div>
+        <div class="modal-body text-center p-0">
+          <img
+            id="modal-photo-img"
+            src=""
+            alt="Foto de la película"
+            class="img-fluid rounded"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"
+  ></script>
+
+  <script src="js/MovieApi.js"></script>
+  <script src="js/MovieRepository.js"></script>
+  <script src="js/CommentService.js"></script>
+  <script src="js/FavoriteService.js"></script>
+  <script src="js/UIRenderer.js"></script>
+  <script src="js/detail.js"></script>
+
+</body>
+</html>
